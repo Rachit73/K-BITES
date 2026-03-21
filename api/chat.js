@@ -1,4 +1,5 @@
 const OPENAI_API_URL = "https://api.openai.com/v1/responses";
+const MODEL = process.env.OPENAI_MODEL || "gpt-5.4";
 
 const systemPrompt = `You are BLU By Manjeet's premium family salon AI assistant.
 
@@ -93,7 +94,7 @@ module.exports = async (req, res) => {
         Authorization: `Bearer ${process.env.OPENAI_API_KEY}`
       },
       body: JSON.stringify({
-        model: "gpt-5.4",
+        model: MODEL,
         reasoning: { effort: "medium" },
         input: buildInput(messages),
         max_output_tokens: 400

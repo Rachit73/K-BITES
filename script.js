@@ -163,7 +163,7 @@ chatbotForm?.addEventListener("submit", async (event) => {
     thinkingMessage.textContent = reply;
     conversation.push({ role: "assistant", content: reply });
   } catch (error) {
-    thinkingMessage.textContent = "The AI assistant is not available right now. Once you add OPENAI_API_KEY in Vercel environment variables, this chatbot will start giving live GPT-powered responses.";
+    thinkingMessage.textContent = `AI error: ${error.message}`;
   } finally {
     setChatLoading(false);
     chatInput.focus();

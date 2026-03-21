@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BLU By Manjeet is a premium family salon for hair, skin, and beauty services.">
+  <title>BLU By Manjeet | Premium Family Salon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__orb">
+      <span class="logo-oval logo-oval--loader">
+        <span class="logo-oval__blu">BLU</span>
+        <span class="logo-oval__sub">BY MANJIT</span>
+      </span>
+    </div>
+    <p class="loader__text">Preparing your premium salon experience</p>
+  </div>
+
+  <div class="page-shell" id="pageShell">
+    <header class="header" id="header">
+      <nav class="navbar container" aria-label="Primary navigation">
+        <a href="#home" class="brand">
+          <span class="brand__mark logo-oval logo-oval--small" aria-hidden="true">
+            <span class="logo-oval__blu">BLU</span>
+            <span class="logo-oval__sub">BY MANJIT</span>
+          </span>
+          <span class="brand__text">BLU By Manjeet</span>
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div class="nav-menu" id="navMenu">
+          <a href="#home">Home</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+          <a href="#appointment">Appointment</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero__backdrop"></div>
+        <div class="hero__glow hero__glow--one"></div>
+        <div class="hero__glow hero__glow--two"></div>
+        <div class="container hero__content reveal">
+          <div class="hero__copy glass-card">
+            <div class="hero__logo-wrap">
+              <div class="logo-oval hero__logo" aria-hidden="true">
+                <span class="logo-oval__blu">BLU</span>
+                <span class="logo-oval__sub">BY MANJIT</span>
+              </div>
+            </div>
+            <p class="eyebrow">Premium family salon experience</p>
+            <h1>Welcome to BLU By Manjeet</h1>
+            <p class="hero__subtitle">Your Family Salon for Hair, Skin &amp; Beauty</p>
+            <p class="hero__description">
+              Discover refined grooming, skin rituals, and beauty care delivered in a serene luxury space designed for the whole family.
+            </p>
+            <div class="hero__actions">
+              <a class="button button--primary" href="#appointment">Book Appointment</a>
+              <a class="button button--secondary" href="#services">Explore Services</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section services" id="services">
+        <div class="container">
+          <div class="section__heading reveal">
+            <p class="eyebrow">Services &amp; Pricing</p>
+            <h2>Luxury treatments with transparent pricing</h2>
+            <p>Each service is crafted to blend style, care, and comfort with a premium salon touch.</p>
+          </div>
+          <div class="services__grid">
+            <article class="service-card reveal">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64"><path d="M18 18c4 4 8 9 9 14 1 4-1 7-4 10l13 13c2 2 6 2 8 0s2-6 0-8L31 34c3-3 5-6 4-10-1-5-5-10-9-14l-8 8Z"/></svg>
+              </div>
+              <h3>Haircut</h3>
+              <p>Precision styling for adults and kids with a polished salon finish.</p>
+              <span>&#8377;300</span>
+            </article>
+            <article class="service-card reveal">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64"><path d="M32 8c10 8 16 17 16 27 0 9-7 17-16 17S16 44 16 35c0-10 6-19 16-27Zm0 12c-5 5-8 10-8 15a8 8 0 1 0 16 0c0-5-3-10-8-15Z"/></svg>
+              </div>
+              <h3>Hair Spa</h3>
+              <p>Nourishing deep-care therapy for scalp comfort and luminous hair.</p>
+              <span>&#8377;800</span>
+            </article>
+            <article class="service-card reveal">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64"><path d="M32 12c10 0 18 8 18 18S42 48 32 48 14 40 14 30s8-18 18-18Zm0 8a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z"/></svg>
+              </div>
+              <h3>Facial</h3>
+              <p>Glow-enhancing skin care tailored for hydration, clarity, and softness.</p>
+              <span>&#8377;1000</span>
+            </article>
+            <article class="service-card reveal">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64"><path d="M14 36c4-8 13-14 18-14s14 6 18 14c-3 7-10 16-18 16s-15-9-18-16Zm18-5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/></svg>
+              </div>
+              <h3>Beard Styling</h3>
+              <p>Sharp beard shaping and detailing for a clean, confident look.</p>
+              <span>&#8377;200</span>
+            </article>
+            <article class="service-card reveal">
+              <div class="service-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64"><path d="M18 17c9 0 11 8 14 8s5-8 14-8c0 14-7 31-14 31S18 31 18 17Zm9 3c-2 0-4 2-4 4s2 4 4 4 4-2 4-4-2-4-4-4Z"/></svg>
+              </div>
+              <h3>Hair Coloring</h3>
+              <p>Premium color artistry for elegant blends, depth, and lasting shine.</p>
+              <span>&#8377;1500</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section contact" id="contact">
+        <div class="container contact__layout">
+          <div class="contact__info reveal glass-card">
+            <p class="eyebrow">Contact</p>
+            <h2>Visit your neighborhood luxury salon</h2>
+            <div class="contact__items">
+              <div>
+                <h3>Salon Address</h3>
+                <p>BLU By Manjeet, Premium Family Salon, New Delhi, India</p>
+              </div>
+              <div>
+                <h3>Phone Number</h3>
+                <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+              </div>
+              <div>
+                <h3>Email</h3>
+                <p><a href="mailto:hello@blubymanjeet.com">hello@blubymanjeet.com</a></p>
+              </div>
+            </div>
+            <div class="socials" aria-label="Social media links">
+              <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram">
+                <svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5Zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5Zm5.25-3.75a1.25 1.25 0 1 1-1.25 1.25 1.25 1.25 0 0 1 1.25-1.25Z"/></svg>
+              </a>
+              <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook">
+                <svg viewBox="0 0 24 24"><path d="M13.5 22v-8h2.8l.4-3h-3.2V9.2c0-.9.3-1.5 1.6-1.5H17V5.1c-.9-.1-1.8-.1-2.8-.1-2.8 0-4.7 1.7-4.7 4.9V11H7v3h2.5v8h4Z"/></svg>
+              </a>
+              <a href="https://wa.me/919876543210" target="_blank" rel="noreferrer" aria-label="WhatsApp">
+                <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.2-4.1A8 8 0 1 1 20 12Zm-8-6a6 6 0 0 0-5.2 9l.3.5-.7 2.2 2.3-.6.5.3A6 6 0 1 0 12 6Zm3.4 7.4-.8-.4c-.3-.2-.5-.1-.7.1l-.5.6c-.1.2-.3.2-.5.1a4.8 4.8 0 0 1-2.4-2.1c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.4.1-.6l-.4-.9c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.4-.2.2-.8.8-.8 2s.8 2.4.9 2.6a7.2 7.2 0 0 0 2.8 2.6c1.9.8 1.9.5 2.3.5.4 0 1.4-.6 1.6-1.2.2-.6.2-1 .1-1.1-.1-.1-.3-.2-.6-.3Z"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="map-card reveal glass-card">
+            <iframe title="BLU By Manjeet location" src="https://www.google.com/maps?q=New%20Delhi%2C%20India&z=13&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <section class="section appointment" id="appointment">
+        <div class="container appointment__layout">
+          <div class="appointment__copy reveal">
+            <p class="eyebrow">Book An Appointment</p>
+            <h2>Reserve your salon ritual in minutes</h2>
+            <p>Choose your service, share your details, and our team will confirm your preferred appointment shortly.</p>
+          </div>
+          <form class="appointment-form reveal glass-card" id="appointmentForm" action="https://formsubmit.co/ajax/hello@blubymanjeet.com" method="POST">
+            <input type="hidden" name="_subject" value="New Appointment Request - BLU By Manjeet">
+            <input type="hidden" name="_captcha" value="false">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input id="name" name="name" type="text" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+              <label for="mobile">Mobile Number</label>
+              <input id="mobile" name="mobile" type="tel" inputmode="numeric" pattern="[0-9]{10,15}" placeholder="Enter your mobile number" required>
+            </div>
+            <div class="form-group">
+              <label for="service">Service Name</label>
+              <select id="service" name="service" required>
+                <option value="" selected disabled>Select a service</option>
+                <option>Haircut</option>
+                <option>Hair Spa</option>
+                <option>Facial</option>
+                <option>Beard Styling</option>
+                <option>Hair Coloring</option>
+              </select>
+            </div>
+            <button class="button button--primary button--full" type="submit">Book Now</button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <p>BLU By Manjeet</p>
+        <p>Premium family salon for hair, skin &amp; beauty</p>
+      </div>
+    </footer>
+  </div>
+
+  <button class="chatbot-toggle" id="chatbotToggle" aria-expanded="false" aria-controls="chatbotPanel" aria-label="Open salon assistant">
+    <span class="chatbot-toggle__pulse"></span>
+    <span class="chatbot-toggle__label" aria-hidden="true">AI</span>
+  </button>
+
+  <aside class="chatbot" id="chatbotPanel" aria-label="Salon assistant">
+    <div class="chatbot__header">
+      <div>
+        <p class="chatbot__eyebrow">AI Salon Assistant</p>
+        <h3>Ask BLU Expert</h3>
+      </div>
+      <button class="chatbot__close" id="chatbotClose" aria-label="Close chat">
+        <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="chatbot__body" id="chatbotMessages">
+      <div class="chatbot__message chatbot__message--bot">
+        Welcome to BLU By Manjeet. Ask me anything about hair, skin, grooming, treatments, or pricing, and I will guide you like a salon expert.
+      </div>
+    </div>
+    <form class="chatbot__form" id="chatbotForm">
+      <input id="chatInput" type="text" placeholder="Ask about services or beauty care..." autocomplete="off" required>
+      <button type="submit" class="button button--primary">Send</button>
+    </form>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>

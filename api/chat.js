@@ -51,15 +51,14 @@ function getTextFromResponse(data) {
   return "I am sorry, but I could not generate a response right now. Please try again.";
 }
 
-function buildInput(messages) {
+function buildTranscript(messages) {
   const safeMessages = Array.isArray(messages) ? messages.slice(-10) : [];
-  return [
-    { role: "system", content: [{ type: "input_text", text: systemPrompt }] },
-    ...safeMessages.map((message) => ({
-      role: message.role === "assistant" ? "assistant" : "user",
-      content: [{ type: "input_text", text: String(message.content || "") }]
-    }))
-  ];
+  return safeMessages
+    .map((message) => {
+      const role = message.role === "assistant" ? "Assistant" : "User";
+      return `${role}: ${String(message.content || "").trim()}`;
+    })
+    .join("\n\n");
 }
 
 module.exports = async (req, res) => {
@@ -96,7 +95,8 @@ module.exports = async (req, res) => {
       body: JSON.stringify({
         model: MODEL,
         reasoning: { effort: "medium" },
-        input: buildInput(messages),
+        instructions: systemPrompt,
+        input: buildTranscript(messages),
         max_output_tokens: 400
       })
     });

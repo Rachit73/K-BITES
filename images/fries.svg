@@ -1,0 +1,18 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF8C00;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="95" fill="#FFF8F0" stroke="#FFE8D0" stroke-width="2"/>
+  <!-- Fries Container -->
+  <rect x="60" y="50" width="80" height="100" fill="#8B4513" stroke="#3E2723" stroke-width="2" rx="5"/>
+  <text x="100" y="95" font-size="12" fill="#FF8C00" text-anchor="middle" font-weight="bold">k-Bites</text>
+  <!-- Fries -->
+  <rect x="70" y="40" width="12" height="70" fill="url(#goldGrad)" stroke="#3E2723" stroke-width="1"/>
+  <rect x="85" y="35" width="12" height="75" fill="url(#goldGrad)" stroke="#3E2723" stroke-width="1"/>
+  <rect x="100" y="38" width="12" height="72" fill="url(#goldGrad)" stroke="#3E2723" stroke-width="1"/>
+  <rect x="115" y="42" width="12" height="68" fill="url(#goldGrad)" stroke="#3E2723" stroke-width="1"/>
+  <rect x="130" y="45" width="12" height="65" fill="url(#goldGrad)" stroke="#3E2723" stroke-width="1"/>
+</svg>

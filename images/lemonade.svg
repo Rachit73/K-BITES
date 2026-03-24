@@ -1,0 +1,15 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="100" cy="100" r="95" fill="#FFF8F0" stroke="#FFE8D0" stroke-width="2"/>
+  <!-- Glass -->
+  <path d="M 70 70 L 75 140 Q 75 145 80 145 L 120 145 Q 125 145 125 140 L 130 70 Z" fill="none" stroke="#1976D2" stroke-width="2"/>
+  <!-- Lemonade liquid -->
+  <ellipse cx="100" cy="130" rx="22" ry="8" fill="#FFD700" opacity="0.7"/>
+  <path d="M 78 130 L 80 75 Q 80 72 85 72 L 115 72 Q 120 72 122 75 L 122 130" fill="#FFD700" opacity="0.5"/>
+  <!-- Ice cubes -->
+  <rect x="85" y="95" width="8" height="8" fill="#E0F7FF" stroke="#1976D2" stroke-width="1" opacity="0.8"/>
+  <rect x="95" y="105" width="8" height="8" fill="#E0F7FF" stroke="#1976D2" stroke-width="1" opacity="0.8"/>
+  <!-- Lemon slice -->
+  <circle cx="108" cy="85" r="6" fill="#FFD700" stroke="#FF8C00" stroke-width="1"/>
+  <!-- Straw -->
+  <rect x="103" y="50" width="3" height="85" fill="#FF6B6B" opacity="0.8"/>
+</svg>

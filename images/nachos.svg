@@ -1,0 +1,16 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="100" cy="100" r="95" fill="#FFF8F0" stroke="#FFE8D0" stroke-width="2"/>
+  <!-- Nachos plate -->
+  <ellipse cx="100" cy="110" rx="70" ry="50" fill="#FFD700" opacity="0.3"/>
+  <!-- Nacho chips -->
+  <polygon points="60,80 75,70 90,75 85,90" fill="#FFD700" stroke="#FF8C00" stroke-width="1"/>
+  <polygon points="90,75 105,65 120,70 115,85" fill="#FFED4E" stroke="#FF8C00" stroke-width="1"/>
+  <polygon points="120,70 135,75 130,90 115,85" fill="#FFD700" stroke="#FF8C00" stroke-width="1"/>
+  <polygon points="70,90 85,85 100,90 90,105" fill="#FFED4E" stroke="#FF8C00" stroke-width="1"/>
+  <polygon points="100,90 115,85 130,95 120,110" fill="#FFD700" stroke="#FF8C00" stroke-width="1"/>
+  <!-- Cheese -->
+  <ellipse cx="100" cy="95" rx="45" ry="30" fill="#FF8C00" opacity="0.4"/>
+  <!-- Jalapeño -->
+  <ellipse cx="75" cy="100" rx="8" ry="12" fill="#228B22"/>
+  <ellipse cx="120" cy="105" rx="8" ry="12" fill="#228B22"/>
+</svg>

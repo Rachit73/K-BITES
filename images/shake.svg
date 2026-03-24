@@ -1,0 +1,18 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="100" cy="100" r="95" fill="#FFF8F0" stroke="#FFE8D0" stroke-width="2"/>
+  <!-- Glass -->
+  <path d="M 70 75 L 68 135 Q 68 145 78 145 L 122 145 Q 132 145 132 135 L 130 75 Z" fill="#FFE8D0" stroke="#3E2723" stroke-width="2"/>
+  <!-- Chocolate shake -->
+  <path d="M 75 85 L 73 135 Q 73 142 78 142 L 122 142 Q 127 142 125 135 L 123 85 Z" fill="#8B4513" opacity="0.7"/>
+  <!-- Whipped cream top -->
+  <ellipse cx="100" cy="75" rx="33" ry="12" fill="#F5DEB3" opacity="0.8"/>
+  <!-- Cream swirls -->
+  <path d="M 85 72 Q 90 65 95 72" fill="none" stroke="#F5DEB3" stroke-width="2" opacity="0.6"/>
+  <path d="M 105 72 Q 110 65 115 72" fill="none" stroke="#F5DEB3" stroke-width="2" opacity="0.6"/>
+  <!-- Cherry on top -->
+  <circle cx="100" cy="62" r="5" fill="#DC143C"/>
+  <!-- Straw -->
+  <rect x="97" y="50" width="3" height="35" fill="#FF6B6B"/>
+  <!-- Straw curve -->
+  <path d="M 100 50 Q 105 45 105 40" fill="none" stroke="#FF6B6B" stroke-width="3"/>
+</svg>

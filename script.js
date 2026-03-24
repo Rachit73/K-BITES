@@ -1,177 +1,264 @@
-const loader = document.getElementById("loader");
-const pageShell = document.getElementById("pageShell");
-const header = document.getElementById("header");
-const navToggle = document.getElementById("navToggle");
-const navMenu = document.getElementById("navMenu");
-const heroBackdrop = document.querySelector(".hero__backdrop");
-const revealItems = document.querySelectorAll(".reveal");
-const appointmentForm = document.getElementById("appointmentForm");
-const formStatus = document.getElementById("formStatus");
-const chatbotToggle = document.getElementById("chatbotToggle");
-const chatbotPanel = document.getElementById("chatbotPanel");
-const chatbotClose = document.getElementById("chatbotClose");
-const chatbotForm = document.getElementById("chatbotForm");
-const chatInput = document.getElementById("chatInput");
-const chatbotMessages = document.getElementById("chatbotMessages");
+// DOM Elements
+const bookingForm = document.getElementById('booking-form');
+const confirmationMsg = document.getElementById('confirmation-message');
+const chatbotToggle = document.getElementById('chatbot-toggle');
+const chatbotModal = document.getElementById('chatbot-modal');
+const userInput = document.getElementById('user-input');
+const chatMessages = document.getElementById('chat-messages');
+const menuCategoryBtns = document.querySelectorAll('.category-btn');
+const menuCards = document.querySelectorAll('.menu-card');
+const hamburger = document.querySelector('.hamburger');
+const navMenu = document.querySelector('.nav-menu');
+const navLinks = document.querySelectorAll('.nav-link');
 
-const conversation = [
-  {
-    role: "assistant",
-    content: "Welcome to BLU By Manjeet. Ask me anything about hair, skin, grooming, treatments, or pricing, and I will guide you like a salon expert."
+// Groq API Configuration
+// NOTE: Add your own Groq API key from https://console.groq.com
+const GROQ_API_KEY = 'YOUR_GROQ_API_KEY_HERE';
+const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
+
+// Store conversation history
+let conversationHistory = [];
+
+// Initialize
+document.addEventListener('DOMContentLoaded', () => {
+  setupEventListeners();
+  setupScrollAnimations();
+});
+
+// Event Listeners
+function setupEventListeners() {
+  // Hamburger Menu
+  if (hamburger) {
+    hamburger.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+      hamburger.classList.toggle('active');
+    });
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+        hamburger.classList.remove('active');
+      });
+    });
   }
-];
 
-document.body.classList.add("no-scroll");
-
-window.addEventListener("load", () => {
-  setTimeout(() => {
-    loader.classList.add("is-hidden");
-    pageShell.classList.add("is-ready");
-    document.body.classList.remove("no-scroll");
-  }, 1100);
-});
-
-window.addEventListener("scroll", () => {
-  header.classList.toggle("is-scrolled", window.scrollY > 24);
-  if (heroBackdrop) {
-    const offset = Math.min(window.scrollY * 0.18, 80);
-    heroBackdrop.style.transform = `scale(1.08) translateY(${offset}px)`;
+  // Booking Form
+  if (bookingForm) {
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      showConfirmation();
+      bookingForm.reset();
+    });
   }
-});
 
-navToggle?.addEventListener("click", () => {
-  const isOpen = navMenu.classList.toggle("is-open");
-  navToggle.setAttribute("aria-expanded", String(isOpen));
-});
+  // Menu Category Filter
+  menuCategoryBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      menuCategoryBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
 
-navMenu.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    navMenu.classList.remove("is-open");
-    navToggle.setAttribute("aria-expanded", "false");
+      const category = btn.getAttribute('data-category');
+      filterMenuCards(category);
+    });
   });
-});
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("is-visible");
-      observer.unobserve(entry.target);
+  // Chatbot Toggle
+  if (chatbotToggle) {
+    chatbotToggle.addEventListener('click', toggleChatbot);
+  }
+
+  // Chat Message Send
+  const sendBtn = document.querySelector('.chatbot-input button');
+  if (sendBtn) {
+    sendBtn.addEventListener('click', sendMessage);
+    userInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') sendMessage();
+    });
+  }
+}
+
+// Show Confirmation Message
+function showConfirmation() {
+  confirmationMsg.classList.remove('confirmation-hidden');
+  confirmationMsg.classList.add('show');
+
+  setTimeout(() => {
+    confirmationMsg.classList.add('confirmation-hidden');
+    confirmationMsg.classList.remove('show');
+  }, 5000);
+}
+
+// Menu Filter
+function filterMenuCards(category) {
+  menuCards.forEach(card => {
+    if (category === 'all' || card.getAttribute('data-category') === category) {
+      card.style.display = 'block';
+      card.style.animation = 'fadeInUp 0.5s ease';
+    } else {
+      card.style.display = 'none';
     }
   });
-}, { threshold: 0.16 });
+}
 
-revealItems.forEach((item) => observer.observe(item));
+// Chatbot Toggle
+function toggleChatbot() {
+  chatbotModal.classList.toggle('open');
+}
 
-appointmentForm?.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const formData = new FormData(appointmentForm);
-  const submitButton = appointmentForm.querySelector("button[type='submit']");
-  submitButton.disabled = true;
-  submitButton.textContent = "Sending...";
-  formStatus.classList.remove("is-visible");
+function closeChatbot() {
+  chatbotModal.classList.remove('open');
+}
+
+// Send Chat Message
+async function sendMessage() {
+  const message = userInput.value.trim();
+  if (!message) return;
+
+  // Add user message to chat
+  addMessageToChat(message, 'user');
+  userInput.value = '';
+
+  // Add to conversation history
+  conversationHistory.push({
+    role: 'user',
+    content: message
+  });
+
+  // Get response from Groq API
+  try {
+    const response = await callGroqAPI(message);
+    addMessageToChat(response, 'bot');
+
+    conversationHistory.push({
+      role: 'assistant',
+      content: response
+    });
+  } catch (error) {
+    console.error('Error:', error);
+    addMessageToChat('Sorry, I encountered an error. Please try again.', 'bot');
+  }
+}
+
+// Call Groq API
+async function callGroqAPI(userMessage) {
+  const systemPrompt = `You are a friendly and helpful assistant for k-Bites, a cozy cafe serving crispy fries, snacks, and beverages. 
+You have a warm, casual tone that matches the cafe's vibe. You know about:
+- Menu items: Classic Fries (₹120), Cheesy Fries (₹150), Spicy Masala Fries (₹140), Loaded Nachos (₹180), Onion Rings (₹130), Crispy Chicken Nuggets (₹160), Iced Lemonade (₹80), Cold Brew Coffee (₹100), Chocolate Shake (₹110)
+- Opening hours: Mon-Thu 11 AM - 10 PM, Fri-Sun 11 AM - 11 PM
+- Address: 123 Crispy Lane, Food Street, Your City 560001
+- Phone: +91 98765 43210
+- Special features: Cozy atmosphere, friendly service, fresh-made items
+
+Help customers with menu inquiries, booking questions, and general information. Be concise and friendly. Max 2-3 sentences per response.`;
 
   try {
-    const response = await fetch(appointmentForm.action, {
-      method: "POST",
-      body: formData,
-      headers: { Accept: "application/json" }
+    const response = await fetch(GROQ_API_URL, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${GROQ_API_KEY}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        model: 'mixtral-8x7b-32768',
+        messages: [
+          { role: 'system', content: systemPrompt },
+          ...conversationHistory,
+          { role: 'user', content: userMessage }
+        ],
+        max_tokens: 200,
+        temperature: 0.7
+      })
     });
 
     if (!response.ok) {
-      throw new Error("Form request failed");
+      throw new Error(`API error: ${response.status}`);
     }
 
-    appointmentForm.reset();
-    formStatus.textContent = "Appointment request sent successfully. Our salon team will contact you shortly.";
+    const data = await response.json();
+    return data.choices[0].message.content;
   } catch (error) {
-    formStatus.textContent = "The form UI works and shows success states, but FormSubmit may need your real salon email configured before launch.";
-  } finally {
-    formStatus.classList.add("is-visible");
-    submitButton.disabled = false;
-    submitButton.textContent = "Book Now";
+    console.error('Groq API Error:', error);
+    // Fallback response if API fails
+    return getLocalResponse(userMessage);
   }
-});
-
-const appendMessage = (text, type) => {
-  const message = document.createElement("div");
-  message.className = `chatbot__message chatbot__message--${type}`;
-  message.textContent = text;
-  chatbotMessages.appendChild(message);
-  chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
-  return message;
-};
-
-const setChatLoading = (isLoading) => {
-  chatInput.disabled = isLoading;
-  const submitButton = chatbotForm.querySelector("button[type='submit']");
-  submitButton.disabled = isLoading;
-  submitButton.textContent = isLoading ? "Thinking..." : "Send";
-};
-
-const openChatbot = () => {
-  chatbotPanel.classList.add("is-open");
-  chatbotToggle.setAttribute("aria-expanded", "true");
-  setTimeout(() => chatInput.focus(), 200);
-};
-
-const closeChatbot = () => {
-  chatbotPanel.classList.remove("is-open");
-  chatbotToggle.setAttribute("aria-expanded", "false");
-};
-
-async function getAIReply() {
-  const response = await fetch("/api/chat", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      messages: conversation.slice(-10)
-    })
-  });
-
-  const data = await response.json();
-
-  if (!response.ok) {
-    throw new Error(data?.error || "AI request failed");
-  }
-
-  return data.reply;
 }
 
-chatbotToggle?.addEventListener("click", () => {
-  chatbotPanel.classList.contains("is-open") ? closeChatbot() : openChatbot();
-});
+// Fallback Local Responses
+function getLocalResponse(message) {
+  const lowerMessage = message.toLowerCase();
 
-chatbotClose?.addEventListener("click", closeChatbot);
-
-chatbotForm?.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const question = chatInput.value.trim();
-  if (!question) return;
-
-  openChatbot();
-  appendMessage(question, "user");
-  conversation.push({ role: "user", content: question });
-  chatInput.value = "";
-
-  setChatLoading(true);
-  const thinkingMessage = appendMessage("Let me think about that for you...", "bot");
-
-  try {
-    const reply = await getAIReply();
-    thinkingMessage.textContent = reply;
-    conversation.push({ role: "assistant", content: reply });
-  } catch (error) {
-    thinkingMessage.textContent = `AI error: ${error.message}`;
-  } finally {
-    setChatLoading(false);
-    chatInput.focus();
+  if (lowerMessage.includes('menu') || lowerMessage.includes('food') || lowerMessage.includes('order')) {
+    return '🍟 Check our Menu section! We have crispy fries, snacks, and beverages. What would you like to know?';
   }
-});
 
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    closeChatbot();
+  if (lowerMessage.includes('book') || lowerMessage.includes('table') || lowerMessage.includes('reservation')) {
+    return '📅 You can book a table using our booking form! Just scroll to the "Reserve Your Table" section and fill in your details.';
   }
+
+  if (lowerMessage.includes('hour') || lowerMessage.includes('open') || lowerMessage.includes('timing')) {
+    return '🕐 We\'re open Mon-Thu 11 AM - 10 PM, and Fri-Sun 11 AM - 11 PM. See you soon!';
+  }
+
+  if (lowerMessage.includes('price') || lowerMessage.includes('cost')) {
+    return '💰 Our prices range from ₹80-₹180. Classic Fries are ₹120. Check the menu for all items!';
+  }
+
+  if (lowerMessage.includes('address') || lowerMessage.includes('location')) {
+    return '📍 We\'re at 123 Crispy Lane, Food Street, Your City 560001. Easy to find!';
+  }
+
+  if (lowerMessage.includes('contact') || lowerMessage.includes('phone')) {
+    return '📞 Call us at +91 98765 43210 or reach out via WhatsApp. We\'re here to help!';
+  }
+
+  return '👋 Hey there! Ask me about our menu, bookings, hours, or anything about k-Bites. I\'m here to help!';
+}
+
+// Add Message to Chat
+function addMessageToChat(message, sender) {
+  const messageDiv = document.createElement('div');
+  messageDiv.className = `message ${sender}-message`;
+
+  const p = document.createElement('p');
+  p.textContent = message;
+
+  messageDiv.appendChild(p);
+  chatMessages.appendChild(messageDiv);
+
+  // Auto-scroll to bottom
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+// Scroll Animations
+function setupScrollAnimations() {
+  const fadeElements = document.querySelectorAll('.fade-in, .slide-in');
+
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animation = entry.target.classList.contains('fade-in')
+          ? 'fadeInUp 0.6s ease forwards'
+          : 'slideIn 0.6s ease forwards';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  fadeElements.forEach(el => observer.observe(el));
+}
+
+// Performance optimization - debounce scroll events
+let scrollTimeout;
+window.addEventListener('scroll', () => {
+  if (scrollTimeout) {
+    window.cancelAnimationFrame(scrollTimeout);
+  }
+  scrollTimeout = window.requestAnimationFrame(() => {
+    // Scroll animations handled
+  });
 });

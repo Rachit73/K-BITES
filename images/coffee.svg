@@ -1,0 +1,15 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="100" cy="100" r="95" fill="#FFF8F0" stroke="#FFE8D0" stroke-width="2"/>
+  <!-- Cup -->
+  <path d="M 65 75 L 62 135 Q 62 145 72 145 L 128 145 Q 138 145 138 135 L 135 75 Z" fill="#FFE8D0" stroke="#3E2723" stroke-width="2"/>
+  <!-- Coffee liquid -->
+  <path d="M 68 80 L 66 135 Q 66 142 72 142 L 128 142 Q 134 142 132 135 L 130 80 Z" fill="#8B4513" opacity="0.8"/>
+  <!-- Handle -->
+  <path d="M 138 90 Q 155 90 155 110 Q 155 130 138 130" fill="none" stroke="#3E2723" stroke-width="2"/>
+  <!-- Foam top -->
+  <ellipse cx="100" cy="78" rx="32" ry="8" fill="#F5DEB3" opacity="0.6"/>
+  <!-- Decorative foam circles -->
+  <circle cx="85" cy="75" r="3" fill="#F5DEB3" opacity="0.8"/>
+  <circle cx="100" cy="72" r="3" fill="#F5DEB3" opacity="0.8"/>
+  <circle cx="115" cy="75" r="3" fill="#F5DEB3" opacity="0.8"/>
+</svg>
